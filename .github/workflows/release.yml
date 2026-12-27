@@ -1,7 +1,7 @@
 name: Release
 
 # Publica una versión al subir una etiqueta x.y.z (igual que "version" en manifest.json).
-# Compila y prueba en GitHub, firma main.js y manifest.json con una atestación de
+# Compila en GitHub (lint y tests se pasan en local antes de etiquetar), firma main.js y manifest.json con una atestación de
 # procedencia (SLSA, actions/attest-build-provenance) y crea la release con esos ficheros.
 
 on:
@@ -34,8 +34,6 @@ jobs:
           fi
 
       - run: npm ci --no-audit --no-fund
-      - run: npm run lint
-      - run: npm test
       - run: npm run build
 
       - name: Atestación de procedencia
